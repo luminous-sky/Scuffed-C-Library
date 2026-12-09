@@ -1,8 +1,7 @@
-#include <stdio.h>
+#include "stdio.h"
 
 
 int main() {
-    printf("Hello, world!\n");
-
+    custom_puts("Hello, world!");
     return 0;
 }

@@ -27,6 +27,6 @@ __attribute__((noreturn)) void exit(int status) {
 
 
 int main() {
-    custom_puts("Hello, world!");
+    custom_printf("Hello, world!\n");
     return 0;
 }

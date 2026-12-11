@@ -4,6 +4,8 @@
 #include <unistd.h>
 #include <stdarg.h>
 
+#include "num_to_str.h"
+
 
 int custom_strlen(const char *str) {
     const char *cur = str;
@@ -37,7 +39,31 @@ const char *next_printf_token(const char *str) {
     return str;
 }
 
+const char *write_printf_token(const char *token, va_list args) {
+    // Token should start with a '%' character
+    token++;
+
+    int offset = 0;
+    char *buf[32];
+
+    switch (*token) {
+        // int format
+        case 'd': {
+            int arg = va_arg(args, int);
+            int len = itoa(arg, (char *) buf);
+            custom_write(STDOUT_FILENO, (const char *) buf, len);
+
+            offset = 1;
+        }
+    }
+
+    return (token + offset);
+}
+
 void custom_printf(const char *str, ...) {
+    va_list args = {};
+    va_start(args, str);
+
     const char *cur = str;
     const char *token = str;
 
@@ -45,8 +71,11 @@ void custom_printf(const char *str, ...) {
         token = next_printf_token(cur);
 
         custom_write(STDOUT_FILENO, cur, token-cur);
-
         if (*token == '\0') break;
-        cur = token+1;
+
+        token = write_printf_token(token, args);
+        cur = token;
     };
+
+    va_end(args);
 }

@@ -2,7 +2,6 @@
 
 #include <sys/syscall.h>
 
-
 __attribute__((naked)) void _start() {
     asm volatile (
         "xor %ebp, %ebp\n"
@@ -28,5 +27,7 @@ __attribute__((noreturn)) void exit(int status) {
 
 int main() {
     custom_printf("Hello, world!\n");
+    custom_printf("256: %d\n", 256);
+
     return 0;
 }

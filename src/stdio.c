@@ -44,14 +44,14 @@ const char *write_printf_token(const char *token, va_list args) {
     token++;
 
     int offset = 0;
-    char *buf[32];
+    char buf[32];
 
     switch (*token) {
         // int format
         case 'd': {
             int arg = va_arg(args, int);
-            int len = itoa(arg, (char *) buf);
-            custom_write(STDOUT_FILENO, (const char *) buf, len);
+            int len = itoa(arg, buf);
+            custom_write(STDOUT_FILENO, buf, len);
 
             offset = 1;
         }

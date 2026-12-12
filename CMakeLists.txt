@@ -1,0 +1,71 @@
+cmake_minimum_required(VERSION 3.18)
+project(ScuffedCLibrary LANGUAGES C)
+
+
+# Compile overrides
+option(
+    OVERRIDE_COMPILER_START
+    "Use a custom _start() implementation instead of the compiler's _start() files"
+    TRUE
+)
+
+
+# Compiler flags
+option(
+    ENABLE_STDLIB
+    "Enables compiling with standard libraries and address sanitizer when DEBUG is set"
+    FALSE
+)
+
+option(
+    DEBUG
+    "Enables debug flags"
+    FALSE
+)
+
+
+# Main library
+add_library(ScuffedCLibrary)
+target_sources(ScuffedCLibrary
+    PRIVATE
+        src/num_to_str.c
+        src/stdio.c
+)
+target_compile_options(ScuffedCLibrary PRIVATE -Wall)
+
+if(NOT ENABLE_STDLIB)
+    target_link_options(ScuffedCLibrary PRIVATE -nostdlib)
+endif()
+
+if(OVERRIDE_COMPILER_START)
+    target_link_options(ScuffedCLibrary PRIVATE -nostartfiles)
+    target_sources(ScuffedCLibrary PRIVATE src/start.c)
+endif()
+
+if(DEBUG AND ENABLE_STDLIB)
+    target_compile_options(ScuffedCLibrary PRIVATE -fsanitize=address)
+    target_link_options(ScuffedCLibrary PRIVATE -fsanitize=address)
+endif()
+
+
+# Examples
+add_executable(SampleMain)
+target_sources(SampleMain
+    PRIVATE
+        src/main.c
+)
+target_compile_options(SampleMain PRIVATE -Wall)
+target_link_libraries(SampleMain PUBLIC ScuffedCLibrary)
+
+if(NOT ENABLE_STDLIB)
+    target_link_options(SampleMain PRIVATE -nostdlib)
+endif()
+
+if(OVERRIDE_COMPILER_START)
+    target_link_options(SampleMain PRIVATE -nostartfiles)
+endif()
+
+if(DEBUG AND ENABLE_STDLIB)
+    target_compile_options(SampleMain PRIVATE -fsanitize=address)
+    target_link_options(SampleMain PRIVATE -fsanitize=address)
+endif()

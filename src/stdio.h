@@ -5,6 +5,9 @@ typedef struct CUSTOM_FILE {
     int fd;
 } CUSTOM_FILE;
 
+extern CUSTOM_FILE *stdin;
+extern CUSTOM_FILE *stdout;
+
 void custom_puts(const char *str);
 void custom_printf(const char *str, ...);
 

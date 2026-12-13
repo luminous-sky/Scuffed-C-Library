@@ -6,6 +6,13 @@
 
 #include "num_to_str.h"
 
+// Exported variables
+CUSTOM_FILE stdinStack = {STDIN_FILENO};
+CUSTOM_FILE *stdin = &stdinStack;
+
+CUSTOM_FILE stdoutStack = {STDOUT_FILENO};
+CUSTOM_FILE *stdout = &stdoutStack;
+
 
 int custom_strlen(const char *str) {
     const char *cur = str;

@@ -3,19 +3,37 @@ project(ScuffedCLibrary LANGUAGES C)
 
 
 # Compile overrides
-option(
-    OVERRIDE_COMPILER_START
-    "Use a custom _start() implementation instead of the compiler's _start() files"
-    TRUE
-)
+if(UNIX)
+    option(
+        OVERRIDE_COMPILER_START
+        "Use a custom _start() implementation instead of the compiler's _start() files"
+        TRUE
+    )
+else()
+    # Fix entrypoint and exit functions
+    option(
+        OVERRIDE_COMPILER_START
+        "Use a custom _start() implementation instead of the compiler's _start() files"
+        FALSE
+    )
+endif()
 
 
 # Compiler flags
-option(
-    ENABLE_STDLIB
-    "Enables compiling with standard libraries and address sanitizer when DEBUG is set"
-    FALSE
-)
+if(UNIX)
+    option(
+        ENABLE_STDLIB
+        "Enables compiling with standard libraries and address sanitizer when DEBUG is set"
+        FALSE
+    )
+else()
+    # Fix entrypoint and exit functions
+    option(
+        ENABLE_STDLIB
+        "Enables compiling with standard libraries and address sanitizer when DEBUG is set"
+        TRUE
+    )
+endif()
 
 option(
     DEBUG

@@ -8,10 +8,10 @@
 
 // Exported variables
 CUSTOM_FILE stdinStack = {STDIN_FILENO};
-CUSTOM_FILE *stdin = &stdinStack;
+CUSTOM_FILE *custom_stdin = &stdinStack;
 
 CUSTOM_FILE stdoutStack = {STDOUT_FILENO};
-CUSTOM_FILE *stdout = &stdoutStack;
+CUSTOM_FILE *custom_stdout = &stdoutStack;
 
 
 int custom_strlen(const char *str) {
@@ -143,4 +143,66 @@ char *custom_fgets(char *buf, int size, CUSTOM_FILE *stream) {
     buf[read-1] = '\0';
 
     return buf;
+}
+
+const char *read_scanf_token(const char *token, va_list args) {
+    // Token should start with a '%' character
+    token++;
+
+    // On an invalid character, offset is set to -1 to stop scanf parsing
+    int offset = 0;
+
+    switch (*token) {
+        // int format
+        case 'd': {
+            int *arg = va_arg(args, int *);
+
+            unsigned int res = 0;
+
+            char buf = '\0';
+            custom_read(STDIN_FILENO, &buf, 1);
+
+            while (buf != '\n' && buf != '\0') {
+                if (buf < '0' || buf > '9') {
+                    offset = -1;
+                    break;
+                }
+
+                res *= 10;
+                res += (buf - '0');
+                *arg = (int) res;
+
+                custom_read(STDIN_FILENO, &buf, 1);
+            }
+
+            if (offset >= 0) offset = 1;
+            break;
+        }
+    }
+
+    // On failure, return NULL
+    if (offset < 0) return NULL;
+
+    // Return the start of the next string
+    return (token + offset);
+}
+
+void custom_scanf(const char *str, ...) {
+    va_list args = {};
+    va_start(args, str);
+
+    const char *token = str;
+
+    while (*token) {
+        token = next_printf_token(token);
+        if (*token == '\0') break;
+
+        token = read_scanf_token(token, args);
+        if (token == NULL) {
+            flush_buffer(STDIN_FILENO);
+            break;
+        }
+    };
+
+    va_end(args);
 }

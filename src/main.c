@@ -3,7 +3,7 @@
 int main() {
     custom_printf("Hello, world!\n");
     custom_printf("256: %d\n", 256);
-
+    custom_printf("2.718281: %f\n", 2.7182818);
 
     custom_printf("Character Input: ");
     char c = custom_getchar();

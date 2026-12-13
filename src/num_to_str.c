@@ -38,3 +38,66 @@ int custom_itoa(int num, char *buf) {
     // Return length
     return length + bufOffset;
 }
+
+
+int custom_ftoa(double num, char *buf) {
+    // Check for negative values
+    int bufOffset = 0;
+    int multiplier = 1;
+    if (num < 0) {
+        multiplier = -1;
+
+        buf[0] = '-';
+        bufOffset++;
+        buf++;
+    }
+
+
+    // Convert the integer portion of the number
+    double part = num;
+    char *cur = buf;
+
+    // Reverse order
+    do {
+        *cur = multiplier*((int) part % 10) + '0';
+        part /= 10;
+
+        cur++;
+    } while ((int) part);
+
+    // Reverse digits
+    int intLen = cur - buf;
+
+    for (int i = 0; i < intLen / 2; i++) {
+        char temp = buf[i];
+
+        buf[i] = buf[intLen - i-1];
+        buf[intLen - i-1] = temp;
+    }
+
+    bufOffset += intLen;
+    buf += intLen;
+    
+    bufOffset++;
+    buf[0] = '.';
+    buf++;
+
+
+    // Convert the floating point portion of the number
+    part = num * 10;
+    cur = buf;
+
+    // 6 decimal places by default
+    for (int i = 0; i < 6; i++) {
+        *cur = multiplier*((int) part % 10) + '0';
+        part *= 10;
+
+        cur++;
+    }
+
+    int floatLen = cur - buf;
+    buf[floatLen] = '\0';
+
+
+    return floatLen + bufOffset;
+}

@@ -64,6 +64,17 @@ const char *write_printf_token(const char *token, va_list args) {
             break;
         }
 
+        // float format
+        case 'f': {
+            double arg = va_arg(args, double);
+            int len = custom_ftoa(arg, buf);
+            custom_write(handle, buf, len);
+
+            offset = 1;
+            break;
+        }
+
+        // string format
         case 's': {
             const char *arg = va_arg(args, const char *);
             int len = custom_strlen(arg);

@@ -5,12 +5,12 @@ int itoa(int num, char *buf) {
     char *cur = buf;
 
     // Write in reverse order
-    while (num) {
+    do {
         *cur = (num % 10) + '0';
         num /= 10;
 
         cur++;
-    }
+    } while (num);
 
     // Reverse digits and null terminate
     int length = cur - buf;

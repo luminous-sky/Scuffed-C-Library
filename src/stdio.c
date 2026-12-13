@@ -94,8 +94,36 @@ long custom_read(int fd, const char *buf, int len) {
     return result;
 }
 
+void flush_buffer(int fd) {
+    char buf[1] = {'\0'};
+
+    do {
+        custom_read(fd, buf, 1);
+    } while (buf[0] != '\0' && buf[0] != '\n');
+}
+
 char custom_getchar() {
     char buf[1] = {'\0'};
     custom_read(STDIN_FILENO, buf, 1);
+
+    // Clear additional input
+    if (buf[0] != '\0' && buf[0] != '\n') {
+        flush_buffer(STDIN_FILENO);
+    }
+
     return buf[0];
+}
+
+char *custom_fgets(char *buf, int size, CUSTOM_FILE *stream) {
+    if (stream -> fd < 0) return NULL;
+
+    int read = custom_read(stream -> fd, buf, size-1);
+
+    // Clear additional input
+    if (buf[read-1] != '\n' && buf[read-1] != '\0') {
+        flush_buffer(stream -> fd);
+    }
+    buf[read-1] = '\0';
+
+    return buf;
 }

@@ -1,4 +1,5 @@
 #include "stdio.h"
+#include "stdio_linux.h"
 
 #include <sys/syscall.h>
 #include <unistd.h>
@@ -57,7 +58,7 @@ const char *write_printf_token(const char *token, va_list args) {
         // int format
         case 'd': {
             int arg = va_arg(args, int);
-            int len = itoa(arg, buf);
+            int len = custom_itoa(arg, buf);
             custom_write(STDOUT_FILENO, buf, len);
 
             offset = 1;

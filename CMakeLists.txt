@@ -29,8 +29,16 @@ add_library(ScuffedCLibrary)
 target_sources(ScuffedCLibrary
     PRIVATE
         src/num_to_str.c
-        src/stdio.c
 )
+if(WIN32)
+    target_sources(ScuffedCLibrary
+        PRIVATE src/stdio_win.c
+    )
+elseif(UNIX)
+    target_sources(ScuffedCLibrary
+        PRIVATE src/stdio_linux.c
+    )
+endif()
 target_compile_options(ScuffedCLibrary PRIVATE -Wall)
 
 if(NOT ENABLE_STDLIB)

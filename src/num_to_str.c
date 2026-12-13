@@ -1,7 +1,7 @@
 #include "num_to_str.h"
 
 
-int itoa(int num, char *buf) {
+int custom_itoa(int num, char *buf) {
     // Check for negative values
     int bufOffset = 0;
     int multiplier = 1;

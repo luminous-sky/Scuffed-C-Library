@@ -42,10 +42,15 @@ if(OVERRIDE_COMPILER_START)
     target_sources(ScuffedCLibrary PRIVATE src/start.c)
 endif()
 
-if(DEBUG AND ENABLE_STDLIB)
-    target_compile_options(ScuffedCLibrary PRIVATE -fsanitize=address)
-    target_link_options(ScuffedCLibrary PRIVATE -fsanitize=address)
+if(DEBUG)
+    target_compile_options(ScuffedCLibrary PRIVATE -g)
+
+    if(ENABLE_STDLIB)
+        target_compile_options(ScuffedCLibrary PRIVATE -fsanitize=address)
+        target_link_options(ScuffedCLibrary PRIVATE -fsanitize=address)
+    endif()
 endif()
+
 
 
 # Examples
@@ -65,7 +70,11 @@ if(OVERRIDE_COMPILER_START)
     target_link_options(SampleMain PRIVATE -nostartfiles)
 endif()
 
-if(DEBUG AND ENABLE_STDLIB)
-    target_compile_options(SampleMain PRIVATE -fsanitize=address)
-    target_link_options(SampleMain PRIVATE -fsanitize=address)
+if(DEBUG)
+    target_compile_options(ScuffedCLibrary PRIVATE -g)
+
+    if(ENABLE_STDLIB)
+        target_compile_options(SampleMain PRIVATE -fsanitize=address)
+        target_link_options(SampleMain PRIVATE -fsanitize=address)
+    endif()
 endif()

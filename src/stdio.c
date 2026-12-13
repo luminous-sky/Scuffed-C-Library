@@ -79,3 +79,23 @@ void custom_printf(const char *str, ...) {
 
     va_end(args);
 }
+
+
+long custom_read(int fd, const char *buf, int len) {
+    long result;
+
+    asm volatile (
+        "syscall"
+        : "=a" (result)
+        : "a" (__NR_read), "D" (fd), "S" (buf), "d" (len)
+        : "rcx", "r11", "memory"
+    );
+
+    return result;
+}
+
+char custom_getchar() {
+    char buf[1] = {'\0'};
+    custom_read(STDIN_FILENO, buf, 1);
+    return buf[0];
+}

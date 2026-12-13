@@ -54,6 +54,16 @@ const char *write_printf_token(const char *token, va_list args) {
             custom_write(STDOUT_FILENO, buf, len);
 
             offset = 1;
+            break;
+        }
+
+        case 's': {
+            const char *arg = va_arg(args, const char *);
+            int len = custom_strlen(arg);
+            custom_write(STDOUT_FILENO, arg, len);
+
+            offset = 1;
+            break;
         }
     }
 

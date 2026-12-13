@@ -2,6 +2,16 @@
 
 
 int itoa(int num, char *buf) {
+    // Check for negative values
+    int bufOffset = 0;
+    if (num < 0) {
+        num *= -1;
+
+        buf[0] = '-';
+        bufOffset++;
+        buf++;
+    }
+
     char *cur = buf;
 
     // Write in reverse order
@@ -25,5 +35,5 @@ int itoa(int num, char *buf) {
     buf[length] = '\0';
 
     // Return length
-    return length;
+    return length + bufOffset;
 }

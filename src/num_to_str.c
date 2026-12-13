@@ -4,8 +4,9 @@
 int itoa(int num, char *buf) {
     // Check for negative values
     int bufOffset = 0;
+    int multiplier = 1;
     if (num < 0) {
-        num *= -1;
+        multiplier = -1;
 
         buf[0] = '-';
         bufOffset++;
@@ -16,7 +17,7 @@ int itoa(int num, char *buf) {
 
     // Write in reverse order
     do {
-        *cur = (num % 10) + '0';
+        *cur = multiplier*(num % 10) + '0';
         num /= 10;
 
         cur++;

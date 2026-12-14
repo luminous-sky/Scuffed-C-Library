@@ -6,6 +6,9 @@ const float MAX_NUM = 10000000000.0;
 const char *MIN_STRING = "Number is too small. Please enter a number greater than -10,000,000,000\n";
 const char *MAX_STRING = "Number is too large. Please enter a number less than 10,000,000,000.\n";
 
+const char *MIN_CLAMP_STRING = "The result was too small and was rounded to -10,000,000,000\n";
+const char *MAX_CLAMP_STRING = "The result was too large and was rounded to 10,000,000,000\n";
+
 
 double result = 0.0;
 
@@ -55,6 +58,18 @@ float readNumber(const char *inputString) {
     return num;
 }
 
+float clampNumber(float num) {
+    if (result > MAX_NUM) {
+        custom_printf(MAX_CLAMP_STRING);
+        return MAX_NUM;
+    } else if (result < MIN_NUM) {
+        custom_printf(MIN_CLAMP_STRING);
+        return MIN_NUM;
+    }
+
+    return num;
+}
+
 void input() {
     custom_printf("Current result: %f\n", result);
     float num = readNumber("New number:");
@@ -67,12 +82,7 @@ void add() {
             
     float num = readNumber("Number to add:");
     result += num;
-
-    if (result > MAX_NUM) {
-        result = MAX_NUM;
-    } else if (result < MIN_NUM) {
-        result = MIN_NUM;
-    }
+    result = clampNumber(result);
 }
 
 void subtract() {
@@ -80,12 +90,7 @@ void subtract() {
             
     float num = readNumber("Number to subtract:");
     result -= num;
-
-    if (result > MAX_NUM) {
-        result = MAX_NUM;
-    } else if (result < MIN_NUM) {
-        result = MIN_NUM;
-    }
+    result = clampNumber(result);
 }
 
 void multiply() {
@@ -93,12 +98,7 @@ void multiply() {
             
     float num = readNumber("Number to multiply:");
     result *= num;
-
-    if (result > MAX_NUM) {
-        result = MAX_NUM;
-    } else if (result < MIN_NUM) {
-        result = MIN_NUM;
-    }
+    result = clampNumber(result);
 }
 
 void divide() {
@@ -106,12 +106,7 @@ void divide() {
             
     float num = readNumber("Number to divide:");
     result /= num;
-
-    if (result > MAX_NUM) {
-        result = MAX_NUM;
-    } else if (result < MIN_NUM) {
-        result = MIN_NUM;
-    }
+    result = clampNumber(result);
 }
 
 

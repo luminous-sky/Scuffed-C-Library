@@ -114,6 +114,64 @@ void subtract() {
     }
 }
 
+void multiply() {
+    custom_printf("Current result: %f\n", result);
+            
+    float num = 0.0;
+    while (true) {
+        custom_printf("Number to multiply: ");
+        custom_scanf("%f", &num);
+
+        if (num > MAX_NUM) {
+            custom_printf(MAX_STRING);
+            continue;
+        }
+
+        if (num < MIN_NUM) {
+            custom_printf(MIN_STRING);
+            continue;
+        }
+
+        result *= num;
+        if (result > MAX_NUM) {
+            result = MAX_NUM;
+        } else if (result < MIN_NUM) {
+            result = MIN_NUM;
+        }
+
+        break;
+    }
+}
+
+void divide() {
+    custom_printf("Current result: %f\n", result);
+            
+    float num = 0.0;
+    while (true) {
+        custom_printf("Number to divide: ");
+        custom_scanf("%f", &num);
+
+        if (num > MAX_NUM) {
+            custom_printf(MAX_STRING);
+            continue;
+        }
+
+        if (num < MIN_NUM) {
+            custom_printf(MIN_STRING);
+            continue;
+        }
+
+        result /= num;
+        if (result > MAX_NUM) {
+            result = MAX_NUM;
+        } else if (result < MIN_NUM) {
+            result = MIN_NUM;
+        }
+
+        break;
+    }
+}
+
 
 int main() {
     custom_printf("=== Calculator ===\n");
@@ -138,6 +196,16 @@ int main() {
 
             case 3: {
                 subtract();
+                break;
+            }
+
+            case 4: {
+                multiply();
+                break;
+            }
+
+            case 5: {
+                divide();
                 break;
             }
 

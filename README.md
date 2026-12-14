@@ -8,13 +8,15 @@ This library aims to reimplement parts of the standard C library without using t
 
 # Usage
 
+To use the library, include it when compiling a program. For example, the calculator demo could be compiled using `gcc src/calculator.c lib/libScuffedCLibrary.a -Iinclude/ -o calculator` if the library was in the `lib` folder and its headers were in the `include` folder.
+
 Currently, implemented functions begin with `custom_` and are suffixed by their normal function name.
 
 For example, to call printf, include `stdio.h` with `#include "stdio.h"` and call `custom_printf()`.
 
 # Building
 
-CMake is used to build the library and sample programs. No external libraries outside of most compilers are needed.
+CMake, version 3.23 or higher, is used to build the library and sample programs. No external libraries outside of most compilers are needed.
 
 The following commands can be used to compile the library (libScuffedCLibrary.a) and sample programs (SampleMain, SampleCalculator).
 
@@ -23,6 +25,19 @@ mkdir build
 cmake -B build
 cmake --build build
 ```
+
+To install the library into the current directory, the following command can be used.
+
+```sh
+mkdir install
+cmake --install build --prefix=install
+```
+
+Afterwards, there should be a new `install` folder with:
+
+- The main library in the `lib` folder
+- The library's headers in the `include` folder
+- Sample programs in the `demo` folder
 
 Some options can be enabled with CMake to configure the build:
 

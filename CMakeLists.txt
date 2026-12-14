@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.18)
+cmake_minimum_required(VERSION 3.23)
 project(ScuffedCLibrary LANGUAGES C)
 
 
@@ -47,6 +47,11 @@ add_library(ScuffedCLibrary)
 target_sources(ScuffedCLibrary
     PRIVATE
         src/num_to_str.c
+
+    PUBLIC FILE_SET HEADERS
+    BASE_DIRS src/
+    FILES
+        src/stdio.h
 )
 if(WIN32)
     target_sources(ScuffedCLibrary
@@ -130,3 +135,7 @@ if(DEBUG)
         target_link_options(SampleCalculator PRIVATE -fsanitize=address)
     endif()
 endif()
+
+
+install(TARGETS ScuffedCLibrary FILE_SET HEADERS)
+install(TARGETS SampleMain SampleCalculator DESTINATION demo/)

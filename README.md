@@ -23,3 +23,9 @@ mkdir build
 cmake -B build
 cmake --build build
 ```
+
+Some options can be enabled with CMake to configure the build:
+
+- `OVERRIDE_COMPILER_START`: Replace the compiler's default entrypoint code with a custom `_start` implementation. **NOTE:** Currently, this option only works on Linux.
+- `ENABLE_STDLIB`: Compiles with standard libraries enabled. When `DEBUG` is enabled, this option also *enables address sanitizer* on Linux. **NOTE:** This option is currently enabled on Windows by default to provide default entrypoints.
+- `DEBUG`: Compiles with debug flags, like `-g`, enabled. When `ENABLE_STDLIB` is also enabled, this option *enables address sanitizer* on Linux.

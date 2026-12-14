@@ -190,6 +190,67 @@ const char *read_scanf_token(const char *token, va_list args) {
             if (offset >= 0) offset = 1;
             break;
         }
+        
+        // float format
+        case 'f': {
+            float *arg = va_arg(args, float*);
+
+            double intPart = 0.0;
+            double floatPart = 0.0;
+
+            float res = 0.0;
+
+            char buf = '\0';
+            custom_read(STDIN_FILENO, &buf, 1);
+
+            int decimalSeen = 0;
+            while (buf != '\n' && buf != ' ' && buf != '\0') {
+                if (buf < '0' || buf > '9') {
+                    if (buf == '.') {
+                        decimalSeen = 1;
+                    } else {
+                        offset = -1;
+                    }
+
+                    break;
+                }
+
+                if (intPart <= FLOAT_MAX / 10) {
+                    intPart *= 10;
+                    intPart += (buf - '0');
+                }
+
+                custom_read(STDIN_FILENO, &buf, 1);
+            }
+
+            if (decimalSeen) {
+                custom_read(STDIN_FILENO, &buf, 1);
+
+                double multiplier = 0.1;
+
+                // Get as much precision as possible
+                while (multiplier > 0.0) {
+                    if (buf == '\n' || buf == ' ' || buf == '\0') break;
+
+                    if (buf < '0' || buf > '9') {
+                        offset = -1;
+                        break;
+                    }
+
+                    floatPart += (buf - '0') * multiplier;
+                    multiplier /= 10;
+
+                    custom_read(STDIN_FILENO, &buf, 1);
+                }
+            }
+
+            
+            res = (float) (intPart + floatPart);
+            *arg = res;
+
+            if (offset >= 0) offset = 1;
+            break;
+        }
     }
 
     // On failure, return NULL

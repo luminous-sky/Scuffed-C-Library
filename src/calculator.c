@@ -58,7 +58,7 @@ float readNumber(const char *inputString) {
     return num;
 }
 
-float clampNumber(float num) {
+double clampNumber(double num) {
     if (result > MAX_NUM) {
         custom_printf(MAX_CLAMP_STRING);
         return MAX_NUM;

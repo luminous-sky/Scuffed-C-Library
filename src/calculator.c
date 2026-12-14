@@ -32,12 +32,11 @@ int menu() {
     return option;
 }
 
-void input() {
-    custom_printf("Current result: %f\n", result);
-
+float readNumber(const char *inputString) {
     float num = 0.0;
+    
     while (true) {
-        custom_printf("New number: ");
+        custom_printf("%s ", inputString);
         custom_scanf("%f", &num);
 
         if (num > MAX_NUM) {
@@ -50,125 +49,68 @@ void input() {
             continue;
         }
 
-        result = num;
         break;
     }
+
+    return num;
+}
+
+void input() {
+    custom_printf("Current result: %f\n", result);
+    float num = readNumber("New number:");
+    result = num;
 }
 
 
 void add() {
     custom_printf("Current result: %f\n", result);
             
-    float num = 0.0;
-    while (true) {
-        custom_printf("Number to add: ");
-        custom_scanf("%f", &num);
+    float num = readNumber("Number to add:");
+    result += num;
 
-        if (num > MAX_NUM) {
-            custom_printf(MAX_STRING);
-            continue;
-        }
-
-        if (num < MIN_NUM) {
-            custom_printf(MIN_STRING);
-            continue;
-        }
-
-        result += num;
-        if (result > MAX_NUM) {
-            result = MAX_NUM;
-        } else if (result < MIN_NUM) {
-            result = MIN_NUM;
-        }
-
-        break;
+    if (result > MAX_NUM) {
+        result = MAX_NUM;
+    } else if (result < MIN_NUM) {
+        result = MIN_NUM;
     }
 }
 
 void subtract() {
     custom_printf("Current result: %f\n", result);
             
-    float num = 0.0;
-    while (true) {
-        custom_printf("Number to subtract: ");
-        custom_scanf("%f", &num);
+    float num = readNumber("Number to subtract:");
+    result -= num;
 
-        if (num > MAX_NUM) {
-            custom_printf(MAX_STRING);
-            continue;
-        }
-
-        if (num < MIN_NUM) {
-            custom_printf(MIN_STRING);
-            continue;
-        }
-
-        result -= num;
-        if (result > MAX_NUM) {
-            result = MAX_NUM;
-        } else if (result < MIN_NUM) {
-            result = MIN_NUM;
-        }
-
-        break;
+    if (result > MAX_NUM) {
+        result = MAX_NUM;
+    } else if (result < MIN_NUM) {
+        result = MIN_NUM;
     }
 }
 
 void multiply() {
     custom_printf("Current result: %f\n", result);
             
-    float num = 0.0;
-    while (true) {
-        custom_printf("Number to multiply: ");
-        custom_scanf("%f", &num);
+    float num = readNumber("Number to multiply:");
+    result *= num;
 
-        if (num > MAX_NUM) {
-            custom_printf(MAX_STRING);
-            continue;
-        }
-
-        if (num < MIN_NUM) {
-            custom_printf(MIN_STRING);
-            continue;
-        }
-
-        result *= num;
-        if (result > MAX_NUM) {
-            result = MAX_NUM;
-        } else if (result < MIN_NUM) {
-            result = MIN_NUM;
-        }
-
-        break;
+    if (result > MAX_NUM) {
+        result = MAX_NUM;
+    } else if (result < MIN_NUM) {
+        result = MIN_NUM;
     }
 }
 
 void divide() {
     custom_printf("Current result: %f\n", result);
             
-    float num = 0.0;
-    while (true) {
-        custom_printf("Number to divide: ");
-        custom_scanf("%f", &num);
+    float num = readNumber("Number to divide:");
+    result /= num;
 
-        if (num > MAX_NUM) {
-            custom_printf(MAX_STRING);
-            continue;
-        }
-
-        if (num < MIN_NUM) {
-            custom_printf(MIN_STRING);
-            continue;
-        }
-
-        result /= num;
-        if (result > MAX_NUM) {
-            result = MAX_NUM;
-        } else if (result < MIN_NUM) {
-            result = MIN_NUM;
-        }
-
-        break;
+    if (result > MAX_NUM) {
+        result = MAX_NUM;
+    } else if (result < MIN_NUM) {
+        result = MIN_NUM;
     }
 }
 
@@ -178,42 +120,39 @@ int main() {
 
     while (true) {
         int option = menu();
+        custom_printf("\n");
+
         switch (option) {
-            case 0: {
+            case 0:
                 custom_printf("Closing calculator...\n");
                 return 0;
-            }
 
-            case 1: {
+            case 1:
                 input();
                 break;
-            }
 
-            case 2: {
+            case 2:
                 add();
                 break;
-            }
 
-            case 3: {
+            case 3:
                 subtract();
                 break;
-            }
 
-            case 4: {
+            case 4:
                 multiply();
                 break;
-            }
 
-            case 5: {
+            case 5:
                 divide();
                 break;
-            }
 
-            default: {
+            default:
                 custom_printf("Unknown option selected. Exiting program...\n");
                 return 1;
-            }
         }
+
+        custom_printf("\n");
     }
 
     return 0;

@@ -187,9 +187,9 @@ const char *read_scanf_token(const char *token, va_list args) {
             // Initial sign
             if (buf == '-') {
                 sign = -1;
-                custom_read(handle, &buf, 1);
+                custom_read(STDIN_FILENO, &buf, 1);
             } else if (buf == '+') {
-                custom_read(handle, &buf, 1);
+                custom_read(STDIN_FILENO, &buf, 1);
             }
 
             while (buf != '\n' && buf != '\0') {
@@ -225,9 +225,9 @@ const char *read_scanf_token(const char *token, va_list args) {
             // Initial sign
             if (buf == '-') {
                 sign = -1;
-                custom_read(handle, &buf, 1);
+                custom_read(STDIN_FILENO, &buf, 1);
             } else if (buf == '+') {
-                custom_read(handle, &buf, 1);
+                custom_read(STDIN_FILENO, &buf, 1);
             }
 
             int decimalSeen = 0;

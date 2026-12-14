@@ -23,5 +23,9 @@ int main() {
     custom_scanf("%d", &num);
     custom_printf("Number Output: %d\n", num);
 
+    float decimal = 0.0;
+    custom_scanf("Decimal/Float Input: %f", &decimal);
+    custom_printf("%f\n", decimal);
+
     return 0;
 }

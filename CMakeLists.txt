@@ -97,10 +97,36 @@ if(OVERRIDE_COMPILER_START)
 endif()
 
 if(DEBUG)
-    target_compile_options(ScuffedCLibrary PRIVATE -g)
+    target_compile_options(SampleMain PRIVATE -g)
 
     if(ENABLE_STDLIB)
         target_compile_options(SampleMain PRIVATE -fsanitize=address)
         target_link_options(SampleMain PRIVATE -fsanitize=address)
+    endif()
+endif()
+
+
+add_executable(SampleCalculator)
+target_sources(SampleCalculator
+    PRIVATE
+        src/calculator.c
+)
+target_compile_options(SampleCalculator PRIVATE -Wall)
+target_link_libraries(SampleCalculator PUBLIC ScuffedCLibrary)
+
+if(NOT ENABLE_STDLIB)
+    target_link_options(SampleCalculator PRIVATE -nostdlib)
+endif()
+
+if(OVERRIDE_COMPILER_START)
+    target_link_options(SampleCalculator PRIVATE -nostartfiles)
+endif()
+
+if(DEBUG)
+    target_compile_options(SampleCalculator PRIVATE -g)
+
+    if(ENABLE_STDLIB)
+        target_compile_options(SampleCalculator PRIVATE -fsanitize=address)
+        target_link_options(SampleCalculator PRIVATE -fsanitize=address)
     endif()
 endif()

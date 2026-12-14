@@ -169,10 +169,19 @@ const char *read_scanf_token(const char *token, va_list args) {
         case 'd': {
             int *arg = va_arg(args, int *);
 
+            int sign = 1;
             unsigned int res = 0;
 
             char buf = '\0';
             custom_read(STDIN_FILENO, &buf, 1);
+            
+            // Initial sign
+            if (buf == '-') {
+                sign = -1;
+                custom_read(handle, &buf, 1);
+            } else if (buf == '+') {
+                custom_read(handle, &buf, 1);
+            }
 
             while (buf != '\n' && buf != '\0') {
                 if (buf < '0' || buf > '9') {
@@ -182,7 +191,7 @@ const char *read_scanf_token(const char *token, va_list args) {
 
                 res *= 10;
                 res += (buf - '0');
-                *arg = (int) res;
+                *arg = sign * ((int) res);
 
                 custom_read(STDIN_FILENO, &buf, 1);
             }
@@ -195,6 +204,7 @@ const char *read_scanf_token(const char *token, va_list args) {
         case 'f': {
             float *arg = va_arg(args, float*);
 
+            int sign = 1;
             double intPart = 0.0;
             double floatPart = 0.0;
 
@@ -202,6 +212,14 @@ const char *read_scanf_token(const char *token, va_list args) {
 
             char buf = '\0';
             custom_read(STDIN_FILENO, &buf, 1);
+
+            // Initial sign
+            if (buf == '-') {
+                sign = -1;
+                custom_read(handle, &buf, 1);
+            } else if (buf == '+') {
+                custom_read(handle, &buf, 1);
+            }
 
             int decimalSeen = 0;
             while (buf != '\n' && buf != ' ' && buf != '\0') {
@@ -245,7 +263,7 @@ const char *read_scanf_token(const char *token, va_list args) {
             }
 
             
-            res = (float) (intPart + floatPart);
+            res = sign * ((float) (intPart + floatPart));
             *arg = res;
 
             if (offset >= 0) offset = 1;

@@ -7,7 +7,7 @@ int main() {
 
     custom_printf("Character Input: ");
     char c = custom_getchar();
-    custom_printf("%d\n", c);
+    custom_printf("%c\n", c);
 
 
     custom_printf("Input: ");

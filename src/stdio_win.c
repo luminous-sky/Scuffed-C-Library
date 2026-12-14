@@ -74,6 +74,15 @@ const char *write_printf_token(const char *token, va_list args) {
             break;
         }
 
+        // char format
+        case 'c': {
+            char arg = (char) va_arg(args, int);
+            custom_write(handle, &arg, 1);
+            
+            offset = 1;
+            break;
+        }
+
         // string format
         case 's': {
             const char *arg = va_arg(args, const char *);

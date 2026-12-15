@@ -10,6 +10,10 @@ This library aims to reimplement parts of the standard C library without using t
 
 # Usage
 
+Releases of the library and sample programs can be found at https://fractured-sky.itch.io/scuffed-c-library.
+
+To run the sample programs in the `demo` folder, simply run them in the **terminal/console**.
+
 To use the library, include it when compiling a program. For example, the calculator demo could be compiled using `gcc src/calculator.c lib/libScuffedCLibrary.a -Iinclude/ -o calculator` if the library was in the `lib` folder and its headers were in the `include` folder.
 
 Currently, implemented functions begin with `custom_` and are suffixed by their normal function name.

@@ -6,6 +6,8 @@ This library aims to reimplement parts of the standard C library without using t
 > **NOTE:** Only small portions of a few functions, like printf and scanf, have been implemented!\
 > For instance, only the %d, %f, and %s specifiers for printf are available.
 
+![Calculator Demo](screenshots/calculator_demo.jpg)
+
 # Usage
 
 To use the library, include it when compiling a program. For example, the calculator demo could be compiled using `gcc src/calculator.c lib/libScuffedCLibrary.a -Iinclude/ -o calculator` if the library was in the `lib` folder and its headers were in the `include` folder.
@@ -17,6 +19,8 @@ For example, to call printf, include `stdio.h` with `#include "stdio.h"` and cal
 # Building
 
 CMake, version 3.23 or higher, is used to build the library and sample programs. No external libraries outside of most compilers are needed.
+
+On Windows, the CMake file currently targets the MinGW gcc compiler, such as the one bundled in w64devkit ([repository](https://github.com/skeeto/w64devkit)).
 
 The following commands can be used to compile the library (libScuffedCLibrary.a) and sample programs (SampleMain, SampleCalculator).
 

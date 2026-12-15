@@ -24,7 +24,7 @@ int menu() {
     custom_printf("5. Divide a number\n");
 
     int option = -1;
-    while (true) {
+    while (1) {
         custom_printf("Operation (1-5, 0 to exit): ");
         custom_scanf("%d", &option);
 
@@ -38,7 +38,7 @@ int menu() {
 float readNumber(const char *inputString) {
     float num = 0.0;
     
-    while (true) {
+    while (1) {
         custom_printf("%s ", inputString);
         custom_scanf("%f", &num);
 
@@ -113,7 +113,7 @@ void divide() {
 int main() {
     custom_printf("=== Calculator ===\n");
 
-    while (true) {
+    while (1) {
         int option = menu();
         custom_printf("\n");
 
